@@ -1,5 +1,8 @@
 
 import Foundation
+import CoreGraphics
+import ImageIO
+import UniformTypeIdentifiers
 
 let STEMPLER_VERSION: String = "0.1.2";
 
@@ -22,13 +25,13 @@ func logInfo(_ msg: String) {
     print(msg)
 }
 
-func uttypeFromFileName(_ name: String) -> CFString? {
+func uttypeFromFileName(_ name: String) -> UTType? {
     let ext: String = (name as NSString).pathExtension.lowercased()
-    let map: [String: CFString] = [
-        "jpeg": kUTTypeJPEG,
-        "jpg": kUTTypeJPEG,
-        "png": kUTTypePNG,
-        "bmp": kUTTypeBMP ]
+    let map: [String: UTType] = [
+        "jpeg": .jpeg,
+        "jpg": .jpeg,
+        "png": .png,
+        "bmp": .bmp ]
     return map[ext]
 }
 
@@ -43,7 +46,7 @@ func saveImage(_ image: CGImage, path: String, quality: Double) -> Bool {
         logError("cannot determine image type")
         return false
     }
-    let file = CGImageDestinationCreateWithURL(url as CFURL, imageType!, 1, nil);
+    let file = CGImageDestinationCreateWithURL(url as CFURL, imageType!.identifier as CFString, 1, nil);
     if nil == file {
         logError("cannot open output file")
         return false

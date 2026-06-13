@@ -1,5 +1,6 @@
 
 import XCTest
+import UniformTypeIdentifiers
 //@testable import stempler
 
 class stemplerTests: XCTestCase {
@@ -13,12 +14,12 @@ class stemplerTests: XCTestCase {
     }
     
     func testUttypeFromFileName() {
-        XCTAssert(uttypeFromFileName("a.jpg")! == kUTTypeJPEG)
-        XCTAssert(uttypeFromFileName("/tmp/x.jpg")! == kUTTypeJPEG)
-        XCTAssert(uttypeFromFileName("a.JPEG")! == kUTTypeJPEG)
-        XCTAssert(uttypeFromFileName("a.PNG")! == kUTTypePNG)
-        XCTAssert(uttypeFromFileName("a.pnG")! == kUTTypePNG)
-        XCTAssert(uttypeFromFileName("/this/ should / work too.BmP")! == kUTTypeBMP)
+        XCTAssert(uttypeFromFileName("a.jpg")! == .jpeg)
+        XCTAssert(uttypeFromFileName("/tmp/x.jpg")! == .jpeg)
+        XCTAssert(uttypeFromFileName("a.JPEG")! == .jpeg)
+        XCTAssert(uttypeFromFileName("a.PNG")! == .png)
+        XCTAssert(uttypeFromFileName("a.pnG")! == .png)
+        XCTAssert(uttypeFromFileName("/this/ should / work too.BmP")! == .bmp)
         XCTAssert(uttypeFromFileName("a.") == nil)
         XCTAssert(uttypeFromFileName("a.doc") == nil)
         XCTAssert(uttypeFromFileName("a.PNGG") == nil)
